@@ -3,7 +3,8 @@ package com.example.tfs2.model.recipe
 data class RecipeDetailsResponse(
     val id: Int,
     val title: String,
-    val image: String) {
+    val image: String? = null
+) {
 
     val imageType: String = ""
     val servings: Int = 0

@@ -7,6 +7,7 @@
     <string name="button_addProduct">Добавить продукт</string>
     <string name="new_product">Новый продукт</string>
     <string name="hint_date">Срок годности</string>
+    <string name="product_expiring_soon">Скоро истекает</string>
     <string name="hint_product_name">Название</string>
     <string name="button_add">Добавить</string>
     <string name="button_cancel">Отменить</string>

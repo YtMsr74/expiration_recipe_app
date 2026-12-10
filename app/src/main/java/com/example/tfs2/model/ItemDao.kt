@@ -15,6 +15,9 @@ interface ItemDao {
     @Query("SELECT * FROM items WHERE date BETWEEN :startDate AND :endDate")
     suspend fun getExpiringProducts(startDate: LocalDate, endDate: LocalDate): List<Item>
 
+    @Query("DELETE FROM items WHERE date < :today")
+    suspend fun deleteExpiredProducts(today: LocalDate)
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insert(product: Item)
 

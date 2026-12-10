@@ -8,12 +8,17 @@ import java.util.concurrent.TimeUnit
 
 class NotificationScheduler(private val context: Context) {
 
-    fun scheduleDailyExpirationCheck() {
-
+    fun scheduleDailyExpirationCheck(runImmediately: Boolean = false) {
         val dailyWorkRequest = PeriodicWorkRequestBuilder<ExpirationCheckWorker>(1, TimeUnit.DAYS)
-            .setInitialDelay(1, TimeUnit.MINUTES)
+            .setInitialDelay(if (runImmediately) 0 else 1, TimeUnit.MINUTES)
             .build()
 
-        WorkManager.getInstance(context).enqueueUniquePeriodicWork("daily_expiration_check", ExistingPeriodicWorkPolicy.KEEP, dailyWorkRequest)
+        val policy = if (runImmediately) {
+            ExistingPeriodicWorkPolicy.CANCEL_AND_REENQUEUE
+        } else {
+            ExistingPeriodicWorkPolicy.KEEP
+        }
+        WorkManager.getInstance(context)
+            .enqueueUniquePeriodicWork("daily_expiration_check", policy, dailyWorkRequest)
     }
 }

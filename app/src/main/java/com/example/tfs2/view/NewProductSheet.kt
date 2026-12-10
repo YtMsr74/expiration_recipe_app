@@ -75,11 +75,14 @@ class NewProductSheet(var item: Item?) : BottomSheetDialogFragment() {
     }
 
     private fun openDatePicker() {
-        val listener = DatePickerDialog.OnDateSetListener { _, selectedYear, selectedMonth, selectedDay ->
-            date = LocalDate.of(selectedYear, selectedMonth, selectedDay)
+        // DatePickerDialog использует месяца 0-11, a LocalDate использует месяца 1-12.
+        val listener = DatePickerDialog.OnDateSetListener { _, selectedYear, monthIndex, selectedDay ->
+            date = LocalDate.of(selectedYear, monthIndex + 1, selectedDay)
             updateDateButtonText()
         }
-        val dialog = DatePickerDialog(requireActivity(), listener, date.year, date.monthValue, date.dayOfMonth)
+        val dialog = DatePickerDialog(
+            requireActivity(), listener, date.year, date.monthValue - 1, date.dayOfMonth
+        )
         dialog.setTitle("Срок годности")
         dialog.show()
     }

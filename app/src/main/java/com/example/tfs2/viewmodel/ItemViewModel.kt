@@ -1,6 +1,5 @@
 package com.example.tfs2.viewmodel
 
-import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
@@ -8,7 +7,6 @@ import com.example.tfs2.model.Item
 import com.example.tfs2.model.ItemRepository
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
-import java.time.LocalDate
 
 class ItemViewModel(private val repository: ItemRepository): ViewModel() {
 
@@ -26,13 +24,9 @@ class ItemViewModel(private val repository: ItemRepository): ViewModel() {
         repository.deleteItem(item)
     }
 
-    fun checkSoonExpiry(context: Context) {
-        viewModelScope.launch {
-            val currentItems = items.value ?: return@launch
-            val today = LocalDate.now()
-        }
+    fun cleanupExpired() = viewModelScope.launch {
+        repository.deleteExpiredItems()
     }
-
 }
 
 class ItemModelFactory(private val repository: ItemRepository): ViewModelProvider.Factory {

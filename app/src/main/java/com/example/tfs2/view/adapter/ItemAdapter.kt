@@ -6,6 +6,8 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.tfs2.view.listener.ItemClickListener
 import com.example.tfs2.databinding.ItemCellBinding
 import com.example.tfs2.model.Item
+import com.example.tfs2.model.expirationWarningWindow
+import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 
 class ItemAdapter(
@@ -33,6 +35,7 @@ class ItemViewHolder(
     fun bindItem(item: Item) {
         binding.name.text = item.name
         binding.date.text = item.expiryDate.format(DateTimeFormatter.ofPattern("dd.MM.yyyy"))
+        binding.root.isActivated = item.expiryDate in expirationWarningWindow(LocalDate.now())
 
         binding.buttonDelete.setOnClickListener {
             clickListener.deleteItem(item)

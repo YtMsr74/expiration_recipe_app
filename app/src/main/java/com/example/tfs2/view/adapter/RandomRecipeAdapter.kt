@@ -11,7 +11,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.tfs2.R
 import com.example.tfs2.view.listener.RecipeClickListener
 import com.example.tfs2.model.recipe.Recipe
-import com.squareup.picasso.Picasso
+import com.example.tfs2.view.loadRecipeImage
 
 class RandomRecipeAdapter(var context: Context, var list: List<Recipe>, var listener: RecipeClickListener) :
     RecyclerView.Adapter<RandomRecipeViewHolder>() {
@@ -30,7 +30,7 @@ class RandomRecipeAdapter(var context: Context, var list: List<Recipe>, var list
         holder.text_likes.text = "${list[position].aggregateLikes} Понравилось"
         holder.text_servings.text = "${list[position].servings} Порций"
         holder.text_time.text = "${list[position].readyInMinutes} Мин"
-        Picasso.get().load(list[position].image).into(holder.image_dish)
+        holder.image_dish.loadRecipeImage(list[position].image)
 
         holder.random_list_container.setOnClickListener { listener.onRecipeClicked(list[holder.adapterPosition].id.toString()) }
     }

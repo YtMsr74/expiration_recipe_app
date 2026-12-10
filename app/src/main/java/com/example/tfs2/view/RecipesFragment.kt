@@ -6,6 +6,8 @@ import android.view.View
 import androidx.appcompat.widget.SearchView
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
+import androidx.core.text.buildSpannedString
+import androidx.core.text.color
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.GridLayoutManager
@@ -15,10 +17,13 @@ import com.example.tfs2.view.adapter.RandomRecipeAdapter
 import com.example.tfs2.databinding.FragmentRecipesBinding
 import com.example.tfs2.model.ItemDao
 import com.example.tfs2.model.ItemDatabase
+import com.example.tfs2.model.expirationWarningWindow
 import com.example.tfs2.view.listener.RecipeClickListener
 import com.example.tfs2.model.recipe.RandomRecipeApiResponse
 import com.example.tfs2.viewmodel.RecipesViewModel
 import com.google.android.material.chip.Chip
+import com.google.android.material.color.MaterialColors
+import java.time.LocalDate
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
@@ -87,13 +92,30 @@ class RecipesFragment: Fragment(R.layout.fragment_recipes) {
             lifecycleScope.launch {
                 try {
                     val products = itemDao.getAll().first()
-                    val names = products.map { it.name }.toTypedArray()
+                    val warningWindow = expirationWarningWindow(LocalDate.now())
+                    val warningText = getString(R.string.product_expiring_soon)
+                    val warningColor = MaterialColors.getColor(
+                        binding.btnSelectProducts,
+                        com.google.android.material.R.attr.colorError
+                    )
+                    val labels = Array<CharSequence>(products.size) { index ->
+                        val product = products[index]
+                        if (product.expiryDate in warningWindow) {
+                            buildSpannedString {
+                                append(product.name)
+                                append(" · ")
+                                color(warningColor) { append(warningText) }
+                            }
+                        } else {
+                            product.name
+                        }
+                    }
                     val checked = BooleanArray(products.size) { index ->
                         selectedProducts.contains(products[index].name)
                     }
                     AlertDialog.Builder(requireContext())
                         .setTitle("Ингредиенты")
-                        .setMultiChoiceItems(names, checked) { _, i, isChecked ->
+                        .setMultiChoiceItems(labels, checked) { _, i, isChecked ->
                             val name = products[i].name
                             if (isChecked) {
                                 selectedProducts.add(name)

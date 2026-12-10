@@ -6,6 +6,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
+import java.time.LocalDate
 
 class ItemRepository(private val itemDao: ItemDao) {
 
@@ -29,5 +30,10 @@ class ItemRepository(private val itemDao: ItemDao) {
     @WorkerThread
     suspend fun deleteItem(item: Item){
         itemDao.delete(item)
+    }
+
+    @WorkerThread
+    suspend fun deleteExpiredItems() {
+        itemDao.deleteExpiredProducts(LocalDate.now())
     }
 }

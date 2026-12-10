@@ -58,4 +58,9 @@ class ProductsFragment: Fragment(R.layout.fragment_products), ItemClickListener 
     override fun deleteItem(item: Item) {
         itemViewModel.deleteItem(item)
     }
+
+    override fun onResume() {
+        super.onResume()
+        itemViewModel.cleanupExpired()
+    }
 }

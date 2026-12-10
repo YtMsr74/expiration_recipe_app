@@ -36,6 +36,7 @@ class ScanActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
 
         binding = ActivityScanBinding.inflate(layoutInflater)
+        binding.root.applySystemBarPadding()
         setContentView(binding.root)
 
         if (allPermissionsGranted()) {
@@ -51,7 +52,7 @@ class ScanActivity : AppCompatActivity() {
 
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
-                setResult(Activity.RESULT_CANCELED)
+                setResult(RESULT_CANCELED)
                 finish()
             }
         })
@@ -117,7 +118,7 @@ class ScanActivity : AppCompatActivity() {
         val intent = Intent().apply {
             putExtra("SCAN_RESULT", code)
         }
-        setResult(Activity.RESULT_OK, intent)
+        setResult(RESULT_OK, intent)
         finish()
     }
 

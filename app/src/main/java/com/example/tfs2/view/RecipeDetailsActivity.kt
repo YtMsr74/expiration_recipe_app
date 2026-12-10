@@ -15,7 +15,6 @@ import com.example.tfs2.databinding.ActivityRecipeDetailsBinding
 import com.example.tfs2.model.recipe.RecipeDetailsResponse
 import com.example.tfs2.viewmodel.RecipeDetailsViewModel
 import com.example.tfs2.viewmodel.RecipeDetailsViewModelFactory
-import com.squareup.picasso.Picasso
 import kotlinx.coroutines.launch
 
 class RecipeDetailsActivity : AppCompatActivity() {
@@ -29,6 +28,7 @@ class RecipeDetailsActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityRecipeDetailsBinding.inflate(layoutInflater)
+        binding.root.applySystemBarPadding()
         setContentView(binding.root)
 
         setupRecyclerViews()
@@ -87,7 +87,7 @@ class RecipeDetailsActivity : AppCompatActivity() {
         binding.textViewDishName.text = recipeDetails.title
         binding.textViewDishSource.text = recipeDetails.sourceName
         binding.textViewDishSummary.text = Html.fromHtml(recipeDetails.summary, Html.FROM_HTML_MODE_COMPACT)
-        Picasso.get().load(recipeDetails.image).into(binding.imageViewDish)
+        binding.imageViewDish.loadRecipeImage(recipeDetails.image)
 
         ingredientAdapter.updateData(recipeDetails.extendedIngredients)
     }

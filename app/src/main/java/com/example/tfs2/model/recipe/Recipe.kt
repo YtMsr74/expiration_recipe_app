@@ -25,7 +25,7 @@ class Recipe {
     var readyInMinutes: Int = 0
     var servings: Int = 0
     lateinit var sourceUrl: String
-    lateinit var image: String
+    var image: String? = null
     lateinit var imageType: String
     lateinit var summary: String
     lateinit var cuisines: List<Any>

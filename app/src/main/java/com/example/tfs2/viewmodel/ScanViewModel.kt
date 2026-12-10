@@ -91,7 +91,7 @@ class ScanViewModel : ViewModel() {
                         response?.status == 1 -> {
                             val name = response.product?.product_name ?: response.product?.product_nameEn
                             if (name != null) {
-                                scanResult.value = name
+                                scanResult.value = name.nameFilter()
                                 error.value = null
                             } else {
                                 scanResult.value = null
@@ -122,5 +122,11 @@ class ScanViewModel : ViewModel() {
             error.value = message
             lastError = currentTime
         }
+    }
+
+    private fun String.nameFilter(): String {
+        val index = this.indexOfFirst { it.isDigit() }
+        return if (index == -1) this.trim()
+        else this.substring(0, index).trim()
     }
 }

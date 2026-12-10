@@ -11,6 +11,7 @@ import android.content.Intent
 import androidx.core.app.NotificationCompat
 import com.example.tfs2.R
 import com.example.tfs2.model.Item
+import com.example.tfs2.model.expirationWarningWindow
 import com.example.tfs2.view.MainActivity
 import java.time.LocalDate
 
@@ -30,10 +31,8 @@ class ExpirationCheckWorker(context: Context, params: WorkerParameters) : Corout
         val database = ItemDatabase.getDatabase(applicationContext)
         val itemDao = database.itemDao()
 
-        val today = LocalDate.now()
-        val warningDate = today.plusDays(2)
-
-        val expiringProducts = itemDao.getExpiringProducts(today, warningDate)
+        val warningWindow = expirationWarningWindow(LocalDate.now())
+        val expiringProducts = itemDao.getExpiringProducts(warningWindow.start, warningWindow.endInclusive)
         if (expiringProducts.isNotEmpty()) {
             showNotification(expiringProducts)
         }
@@ -45,10 +44,10 @@ class ExpirationCheckWorker(context: Context, params: WorkerParameters) : Corout
         createNotificationChannel(notificationManager)
 
         val message = if (products.size == 1) {
-            "Срок годности ${products[0].name} истекает через 2 дня!"
+            "Срок годности ${products[0].name} скоро истекает!"
         }
         else {
-            "Срок годности ${products.size} продуктов истекает через 2 дня!"
+            "Срок годности ${products.size} продуктов скоро истекает!"
         }
 
         val intent = Intent(applicationContext, MainActivity::class.java).apply {
